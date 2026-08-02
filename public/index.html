@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Apartment App — UI</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Apartment Rentals</h1>
+        <nav>
+          <a href="#list">Apartments</a>
+          <a href="#bookings">Bookings</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="tracker" class="tracker" aria-hidden="true"></section>
+
+        <section id="list" class="panel">
+          <h2>Available Apartments</h2>
+          <div id="apartments" class="grid"></div>
+        </section>
+
+        <section id="details" class="panel hidden">
+          <button id="backToList" class="link">← Back</button>
+          <div id="apartmentDetail"></div>
+        </section>
+
+        <section id="booking" class="panel hidden">
+          <h2>Book Apartment</h2>
+          <form id="bookingForm">
+            <label>
+              Your email (we will lookup user id):
+              <input id="userEmail" name="userEmail" required placeholder="alice@example.com" />
+            </label>
+            <label>
+              Move-in date:
+              <input id="moveIn" name="moveIn" type="date" required />
+            </label>
+            <label>
+              Move-out date:
+              <input id="moveOut" name="moveOut" type="date" required />
+            </label>
+            <div class="actions">
+              <button type="submit">Proceed to Payment</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="payment" class="panel hidden">
+          <h2>Payment</h2>
+          <p id="paymentSummary"></p>
+          <button id="payButton">Simulate GCash Payment</button>
+        </section>
+
+        <section id="success" class="panel hidden">
+          <h2>🎉 Booking Successful</h2>
+          <p id="successMessage"></p>
+        </section>
+
+        <section id="bookingsList" class="panel">
+          <h2>Your Bookings</h2>
+          <div>
+            <label>Lookup by email: <input id="lookupEmail" placeholder="alice@example.com" /></label>
+            <button id="lookupBtn">Lookup</button>
+          </div>
+          <div id="bookings" style="margin-top:12px"></div>
+        </section>
+      </main>
+
+      <footer>
+        <small>Simple UI for testing booking and payment flow.</small>
+      </footer>
+    </div>
+
+    <script src="/ui/app.js" defer></script>
+  </body>
+</html>
